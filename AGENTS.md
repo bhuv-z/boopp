@@ -84,4 +84,13 @@ Security applies to every task and overrides all other rules here, including del
 
 ## Project
 
-<!-- fleet-setup fills this in. -->
+Cross-platform desktop notifier `boopp`: Go CLI plus thin Python wrapper. Spec `docs/PROBLEM_STATEMENT.md`; guidance `docs/IMPLEMENTATION_NOTES.md`; plan `.opencode/plan/notifier-v1.md`.
+
+- Go standard library only; Python wrapper has no runtime dependencies. Adding any dependency needs user approval.
+- User text (title, message, app name) is data only: argv or stdin, never in a script, command string or shell. No `shell=True`, no `sh -c`.
+- Never name Go files with `_windows`, `_darwin` or `_linux` suffixes: WSL needs the Windows backend in Linux builds.
+- Dev machine is WSL 2 (Ubuntu 24.04) on Windows. Native Linux desktop and macOS are checked only in CI.
+- Metadata author is `blaz`; module `github.com/bhuv-z/boopp`. No other personal details in files.
+- Agents never tag, push, trigger or publish releases.
+
+Additional skill rule: `scout` loads `technical-writing` for documentation edits and reviews only; `lead` for final user-facing task reports only. For docs, use `.opencode/skills/principles/reference/unslop.md` for `unslop`. Preserve requested style.
