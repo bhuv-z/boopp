@@ -1,0 +1,6 @@
+# Check out text files with LF on every OS. gofmt rejects CRLF, and Windows
+# runners convert to CRLF by default.
+* text=auto eol=lf
+
+*.png binary
+*.whl binary
