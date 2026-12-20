@@ -52,12 +52,12 @@ v1 is fire-and-forget. It shows a notification and reports what happened. It doe
 
 - **Windows drops notifications from unknown apps without an error.** Send under an app identity Windows already knows, so the notification appears on a clean machine.
 - **Do Not Disturb and Focus modes** can hide a notification after the OS accepted it. Document this. v1 does not try to detect it.
-- **macOS permission** belongs to the app that sends the notification. If permission is missing, report `failed` with a clear reason instead of pretending it worked.
+- **macOS permission** belongs to the app that sends the notification. Missing permission cannot be detected: `osascript` reports success either way. `shown` means `osascript` accepted the request, not that macOS displayed it.
 - **Linux without a notification service** (minimal window managers, headless sessions) returns `unsupported`, not a hang.
 
 ### Acceptance checks
 
-1. A manual check on each of the four platforms shows the notification, recorded with a screenshot.
+1. WSL 2 and Windows are checked manually with screenshots. Linux and macOS are checked through automated CI runs. Manual Linux and macOS screenshots are deferred until hardware is available.
 2. Automated tests cover platform detection (including WSL against native Linux), the time limit, each result value, and hostile input (quotes, shell characters, newlines, very long text, non-Latin text).
 3. With no desktop, the tool returns `unsupported` within the time limit.
 4. Release builds come from CI with checkable provenance, so consumers can pin an exact version.

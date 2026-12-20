@@ -1,0 +1,106 @@
+# CI for boopp: format, vet (native and cross-compile), race tests, Python
+# wrapper tests and a semgrep security scan on every push and pull request.
+#
+# Every third-party action is pinned to a full 40-character commit SHA with a
+# "# vX.Y.Z" tag comment, so a moved or deleted tag cannot change what runs.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Least privilege: this workflow only reads the repository. No secrets, no
+# publish steps, no artifact uploads.
+permissions:
+  contents: read
+
+# Run every shell step with bash on all operating systems (Git Bash on
+# Windows), so the same POSIX commands work everywhere.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # Report every platform even when one fails.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    env:
+      # Use exactly the toolchain setup-go installed; never switch or
+      # download another one (go.mod declares go 1.27).
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+
+      - name: Format (gofmt)
+        run: test -z "$(gofmt -l .)"
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Vet (cross-compile, windows)
+        env:
+          GOOS: windows
+        run: go vet ./...
+
+      - name: Vet (cross-compile, darwin)
+        env:
+          GOOS: darwin
+        run: go vet ./...
+
+      - name: Test (race)
+        run: go test -race ./...
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Python wrapper tests (3.12)
+        run: uv run --project python --python 3.12 python -m unittest discover -s python/tests
+
+      - name: Python wrapper tests (3.13)
+        run: uv run --project python --python 3.13 python -m unittest discover -s python/tests
+
+      # Semgrep, pinned to the same version the project runs locally
+      # (.opencode/opencode.jsonc). --error makes the scan exit 1 on any
+      # finding, which fails the job. The returntocorp/semgrep action is
+      # deprecated upstream, so the CLI runs directly through uvx.
+      - name: Semgrep
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: >-
+          uvx --from semgrep==1.189.0 semgrep scan
+          --config p/default
+          --config p/owasp-top-ten
+          --config p/golang
+          --config p/python
+          --error
+          .
+
+      # NO-DESKTOP check, not a desktop claim: GitHub's Linux runners have no
+      # desktop and CI=true makes detection report unsupported (exit 2). This
+      # proves the no-desktop path returns unsupported within the time budget.
+      - name: No-desktop check (unsupported within 2.2 s)
+        if: runner.os == 'Linux'
+        run: |
+          go build -o boopp ./cmd/boopp
+          start_ns=$(date +%s%N)
+          code=0
+          ./boopp --title x --message y || code=$?
+          end_ns=$(date +%s%N)
+          elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
+          echo "no-desktop check: exit=$code elapsed_ms=$elapsed_ms"
+          if [ "$code" -ne 2 ]; then
+            echo "expected exit code 2 (unsupported), got $code"
+            exit 1
+          fi
+          if [ "$elapsed_ms" -gt 2200 ]; then
+            echo "no-desktop check took ${elapsed_ms} ms, over the 2200 ms budget"
+            exit 1
+          fi

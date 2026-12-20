@@ -6,3 +6,14 @@
 !.opencode/opencode.project.jsonc
 !.opencode/fleet.lock
 # fleet:end
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+
+# Build output
+/dist/
+
+# OpenCode fleet config and plans: local only (overrides the fleet block above)
+.opencode/
