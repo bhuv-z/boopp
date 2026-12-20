@@ -1,0 +1,8 @@
+# fleet:begin (opencode-fleet: track the kit, ignore plans and caches)
+.opencode/*
+!.opencode/agents/
+!.opencode/skills/
+!.opencode/opencode.jsonc
+!.opencode/opencode.project.jsonc
+!.opencode/fleet.lock
+# fleet:end
