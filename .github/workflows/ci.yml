@@ -8,6 +8,9 @@ name: CI
 on:
   push:
   pull_request:
+  # Weekly run so new Go standard-library advisories surface without a push.
+  schedule:
+    - cron: "17 6 * * 1"
 
 # Least privilege: this workflow only reads the repository. No secrets, no
 # publish steps, no artifact uploads.
@@ -45,6 +48,11 @@ jobs:
 
       - name: Vet
         run: go vet ./...
+
+      # Known vulnerabilities in reachable code, including the Go standard
+      # library compiled into the binary. A hit means: rebuild with a fixed Go.
+      - name: Vulnerability check (govulncheck)
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 
       - name: Vet (cross-compile, windows)
         env:
