@@ -1,0 +1,20 @@
+# Dependabot version updates.
+# - github-actions: every action is pinned to a commit SHA with a "# vX.Y.Z"
+#   comment; Dependabot bumps both.
+# - uv: the Python wrapper's build requirement (setuptools) and lockfile.
+# The Go module has no requirements; Go toolchain advisories are caught by
+# govulncheck in CI instead.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "uv"
+    directory: "/python"
+    schedule:
+      interval: "weekly"
