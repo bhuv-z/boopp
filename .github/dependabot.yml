@@ -10,6 +10,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week before proposing a new release (malicious or broken
+    # versions are often yanked within days).
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -18,3 +22,7 @@ updates:
     directory: "/python"
     schedule:
       interval: "weekly"
+    # Wait a week before proposing a new release (malicious or broken
+    # versions are often yanked within days).
+    cooldown:
+      default-days: 7
