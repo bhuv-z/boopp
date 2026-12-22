@@ -6,6 +6,12 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.12-blue)](https://pypi.org/project/boopp/)
 [![Go](https://img.shields.io/github/go-mod/go-version/bhuv-z/boopp)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CodeQL](https://github.com/bhuv-z/boopp/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/bhuv-z/boopp/security/code-scanning)
+
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)](#requirements)
+[![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)](#requirements)
+[![Linux](https://img.shields.io/badge/Linux-notify--send-FCC624?logo=linux&logoColor=black)](#requirements)
+[![WSL 2](https://img.shields.io/badge/WSL%202-supported-4D4D4D?logo=ubuntu&logoColor=white)](#requirements)
 
 boopp sends desktop notifications from command-line tools and Python automation, including WSL 2 users working on Windows.
 
