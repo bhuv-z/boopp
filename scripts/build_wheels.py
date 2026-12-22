@@ -82,7 +82,15 @@ def build_wheel(
     init = "boopp/__init__.py"
     executable = f"boopp/{binary.name}"
     record_path = f"{info}/RECORD"
-    allowed = {init, executable, f"{info}/METADATA", f"{info}/WHEEL", record_path}
+    license_path = f"{info}/licenses/LICENSE"
+    allowed = {
+        init,
+        executable,
+        f"{info}/METADATA",
+        f"{info}/WHEEL",
+        license_path,
+        record_path,
+    }
     binary_data = binary.read_bytes()
     if platform.startswith("macosx_"):
         check_macos_minimum(binary_data, platform)
@@ -90,6 +98,7 @@ def build_wheel(
         init: (ROOT / "python" / "src" / init).read_bytes(),
         executable: binary_data,
         f"{info}/METADATA": metadata,
+        license_path: (ROOT / "LICENSE").read_bytes(),
         f"{info}/WHEEL": (
             "Wheel-Version: 1.0\nGenerator: build_wheels.py\n"
             f"Root-Is-Purelib: false\nTag: {tag}\n"
@@ -134,8 +143,9 @@ def main() -> None:
         )
     (author,) = (entry["name"] for entry in project["authors"])
     metadata = (
-        f"Metadata-Version: 2.1\nName: {project['name']}\nVersion: {args.version}\n"
+        f"Metadata-Version: 2.4\nName: {project['name']}\nVersion: {args.version}\n"
         f"Author: {author}\n"
+        f"License-Expression: {project['license']}\nLicense-File: LICENSE\n"
         f"Summary: {project['description']}\nRequires-Python: {project['requires-python']}\n"
     ).encode()
 
