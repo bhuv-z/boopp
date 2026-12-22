@@ -73,6 +73,18 @@ def check_macos_minimum(data: bytes, platform_tag: str) -> None:
     raise ValueError(f"{platform_tag}: missing Mach-O LC_BUILD_VERSION")
 
 
+def pypi_description(version: str) -> str:
+    """README.md as the PyPI long description.
+
+    Repo-relative links (``LICENSE``, ``docs/...``) would resolve against
+    pypi.org, so point them at the tagged source on GitHub. Absolute URLs and
+    ``#anchors`` are left alone.
+    """
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    base = f"https://github.com/bhuv-z/boopp/blob/v{version}/"
+    return re.sub(r"\]\((?!https?://|#)([^)\s]+)\)", lambda m: f"]({base}{m.group(1)})", readme)
+
+
 def build_wheel(
     dist: Path, binary: Path, version: str, platform: str, metadata: bytes
 ) -> Path:
@@ -147,6 +159,8 @@ def main() -> None:
         f"Author: {author}\n"
         f"License-Expression: {project['license']}\nLicense-File: LICENSE\n"
         f"Summary: {project['description']}\nRequires-Python: {project['requires-python']}\n"
+        "Description-Content-Type: text/markdown\n"
+        f"\n{pypi_description(args.version)}"
     ).encode()
 
     dist = ROOT / "dist"
