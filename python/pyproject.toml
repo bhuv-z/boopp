@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "boopp"
-version = "0.1.0"
+version = "0.1.1"
 authors = [{name = "blaz"}]
 license = "MIT"
 description = "Thin Python wrapper around the boopp desktop notifier binary."

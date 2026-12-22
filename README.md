@@ -47,7 +47,7 @@ pip picks the wheel for your platform; each wheel bundles the matching binary. S
 Verify a downloaded release binary with:
 
 ```sh
-gh attestation verify ./boopp-bin-0.1.0-linux-amd64 -R bhuv-z/boopp
+gh attestation verify ./boopp-bin-0.1.1-linux-amd64 -R bhuv-z/boopp
 ```
 
 ## Requirements
