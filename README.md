@@ -1,5 +1,12 @@
 # boopp
 
+[![CI](https://github.com/bhuv-z/boopp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bhuv-z/boopp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/boopp)](https://pypi.org/project/boopp/)
+[![GitHub release](https://img.shields.io/github/v/release/bhuv-z/boopp)](https://github.com/bhuv-z/boopp/releases/latest)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.12-blue)](https://pypi.org/project/boopp/)
+[![Go](https://img.shields.io/github/go-mod/go-version/bhuv-z/boopp)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 boopp sends desktop notifications from command-line tools and Python automation, including WSL 2 users working on Windows.
 
 ## Install
@@ -23,14 +30,18 @@ uv run --project python --python 3.13 python -c "import boopp; print(boopp.notif
 
 The wheel build script, `scripts/build_wheels.py`, bundles the binary in each wheel.
 
-### Distribution (planned)
-
-PyPI packages and release binaries are planned but not yet published. Install commands and release verification will work after publication.
-
-After a release, verify a downloaded binary with:
+### From PyPI or a release
 
 ```sh
-  gh attestation verify ./boopp-bin-0.1.0-linux-amd64 -R bhuv-z/boopp
+pip install boopp
+```
+
+pip picks the wheel for your platform; each wheel bundles the matching binary. Standalone binaries for each platform are on the [releases page](https://github.com/bhuv-z/boopp/releases/latest).
+
+Verify a downloaded release binary with:
+
+```sh
+gh attestation verify ./boopp-bin-0.1.0-linux-amd64 -R bhuv-z/boopp
 ```
 
 ## Requirements
@@ -97,4 +108,4 @@ Read the [problem statement](docs/PROBLEM_STATEMENT.md) for acceptance checks an
 
 ## License
 
-The project license has not been chosen.
+[MIT](LICENSE)
